@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darshil P Jain | CS Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel for regal serif authority, Inter & JetBrains Mono for crisp precision -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cinzel', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        aizen: {
+                            obsidian: '#05050a',
+                            void: '#090914',
+                            slate: '#131326',
+                            violet: '#8b5cf6',
+                            reiatsu: '#a855f7',
+                            glow: '#c084fc',
+                            silver: '#cbd5e1',
+                            platinum: '#f8fafc',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #05050a;
+            color: #e2e8f0;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #05050a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4c1d95;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7c3aed;
+        }
+
+        /* Background Kurohitsugi & Kyoka Suigetsu Canvas */
+        #reiatsu-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.72;
+            transition: opacity 0.6s ease;
+        }
+
+        /* Ambient vignette to preserve typography legibility */
+        .ambient-vignette {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 45%, transparent 32%, rgba(5, 5, 10, 0.82) 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Dark Obsidian & Spiritual-Violet Glassmorphism Card */
+        .glass-card {
+            background: linear-gradient(145deg, rgba(16, 16, 30, 0.78) 0%, rgba(9, 9, 18, 0.72) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(168, 85, 247, 0.24);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.08),
+                0 12px 32px rgba(0, 0, 0, 0.45);
+            transition: all 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(192, 132, 252, 0.58);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.14),
+                0 16px 40px rgba(0, 0, 0, 0.6),
+                0 0 26px rgba(139, 92, 246, 0.28);
+            transform: translateY(-4px);
+        }
+
+        /* Kyoka Suigetsu Shimmer Hover Effect */
+        .kyoka-shimmer::before {
+            content: '';
+            position: absolute;
+            top: -55%;
+            left: -65%;
+            width: 230%;
+            height: 230%;
+            background: linear-gradient(
+                118deg,
+                transparent 40%,
+                rgba(168, 85, 247, 0.12) 47%,
+                rgba(255, 255, 255, 0.16) 50%,
+                rgba(139, 92, 246, 0.14) 53%,
+                transparent 60%
+            );
+            transform: rotate(22deg) translateX(-100%);
+            transition: transform 0.8s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .kyoka-shimmer:hover::before {
+            transform: rotate(22deg) translateX(100%);
+        }
+
+        /* Subtle hairline divider */
+        .silver-divider {
+            height: 1px;
+            background: linear-gradient(90deg, rgba(168, 85, 247, 0.7), rgba(148, 163, 184, 0.35), transparent);
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Click Reiatsu Ripple */
+        .reiatsu-ripple {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 50;
+            border: 1.5px solid rgba(192, 132, 252, 0.85);
+            box-shadow: 0 0 24px rgba(168, 85, 247, 0.65), inset 0 0 18px rgba(139, 92, 246, 0.3);
+            transform: translate(-50%, -50%) scale(0);
+            animation: rippleExpand 0.75s cubic-bezier(0.1, 0.7, 0.3, 1) forwards;
+        }
+
+        @keyframes rippleExpand {
+            0% {
+                width: 0px;
+                height: 0px;
+                opacity: 0.95;
+                transform: translate(-50%, -50%) scale(0.2);
+            }
+            100% {
+                width: 190px;
+                height: 190px;
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+        }
+
+        /* =========================================================
+           LIGHT MODE OVERRIDES (Ivory, Silver & Deep Violet)
+           ========================================================= */
+        body.light-mode {
+            background-color: #f4f2f8;
+            color: #1e1b2e;
+        }
+        body.light-mode .ambient-vignette {
+            background: radial-gradient(circle at 50% 45%, transparent 38%, rgba(244, 242, 248, 0.72) 100%);
+        }
+        body.light-mode #reiatsu-canvas {
+            opacity: 0.42;
+        }
+        body.light-mode header {
+            background-color: rgba(248, 246, 252, 0.85) !important;
+            border-bottom-color: rgba(124, 58, 237, 0.18) !important;
+        }
+        body.light-mode .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(241, 236, 252, 0.76) 100%);
+            border-color: rgba(124, 58, 237, 0.22);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.9),
+                0 12px 30px rgba(76, 29, 149, 0.08);
+        }
+        body.light-mode .glass-card:hover {
+            border-color: rgba(124, 58, 237, 0.48);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 1),
+                0 16px 38px rgba(76, 29, 149, 0.14);
+        }
+        body.light-mode .text-white {
+            color: #1a1033 !important;
+        }
+        body.light-mode .text-slate-100,
+        body.light-mode .text-slate-200 {
+            color: #272042 !important;
+        }
+        body.light-mode .text-slate-300 {
+            color: #3f365c !important;
+        }
+        body.light-mode .text-slate-400 {
+            color: #5b5278 !important;
+        }
+        body.light-mode .text-slate-500 {
+            color: #6f668c !important;
+        }
+        body.light-mode .text-violet-200,
+        body.light-mode .text-violet-300 {
+            color: #6d28d9 !important;
+        }
+        body.light-mode .bg-violet-950\/40,
+        body.light-mode .bg-violet-950\/45,
+        body.light-mode .bg-violet-950\/50,
+        body.light-mode .bg-violet-950\/60,
+        body.light-mode .bg-violet-950\/70 {
+            background-color: rgba(237, 233, 254, 0.85) !important;
+        }
+        body.light-mode .bg-slate-900\/50,
+        body.light-mode .bg-slate-900\/60,
+        body.light-mode .bg-slate-950\/70 {
+            background-color: rgba(255, 255, 255, 0.85) !important;
+            border-color: rgba(124, 58, 237, 0.28) !important;
+        }
+        body.light-mode #theme-toggle {
+            background-color: rgba(237, 233, 254, 0.9);
+            border-color: rgba(124, 58, 237, 0.35);
+            color: #5b21b6;
+        }
+        body.light-mode #project-modal {
+            background-color: rgba(24, 18, 42, 0.35);
+        }
+        body.light-mode ::-webkit-scrollbar-track {
+            background: #f4f2f8;
+        }
+        body.light-mode ::-webkit-scrollbar-thumb {
+            background: #8b5cf6;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-violet-500/40 selection:text-white">
+
+    <!-- Full-screen Serpentine Void Spirit Dragon Canvas -->
+    <canvas id="reiatsu-canvas"></canvas>
+    <div class="ambient-vignette"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-40 border-b border-violet-500/20 bg-[#05050a]/75 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Crest -->
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-lg border border-violet-500/50 bg-violet-950/50 flex items-center justify-center group-hover:border-violet-400 group-hover:shadow-[0_0_16px_rgba(168,85,247,0.45)] transition-all">
+                    <span class="font-serif font-bold text-sm tracking-widest text-violet-200">DPJ</span>
+                </div>
+                <span class="font-mono text-xs tracking-[0.22em] uppercase text-slate-400 hidden sm:block group-hover:text-violet-300 transition-colors">
+                    Darshil.Dev
+                </span>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center gap-7 text-[11px] font-mono tracking-[0.18em] uppercase text-slate-400">
+            <!-- Controls -->
+            <div class="flex items-center gap-2.5">
+                <button id="theme-toggle" title="Toggle Light / Dark Mode" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-violet-500/45 bg-violet-950/50 text-[11px] font-mono tracking-wider uppercase text-violet-200 hover:border-violet-400 hover:bg-violet-900/50 transition-all">
+                    <span id="theme-icon">☀</span>
+                    <span id="theme-label" class="hidden sm:inline">Light</span>
+                </button>
+                <button id="reiatsu-toggle" class="flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg border border-violet-500/45 bg-violet-950/50 text-[11px] font-mono tracking-wider uppercase text-violet-200 hover:border-violet-400 hover:bg-violet-900/50 transition-all shadow-[0_0_14px_rgba(139,92,246,0.28)]">
+                    <span id="reiatsu-dot" class="w-2 h-2 rounded-full bg-violet-400 shadow-[0_0_10px_#a855f7]"></span>
+                    <span id="reiatsu-label">Reiatsu: High</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="min-h-screen flex flex-col justify-center pt-20 pb-12">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-violet-500/35 bg-violet-950/40 backdrop-blur-sm mb-6">
+                    <span class="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse"></span>
+                    <span class="text-[11px] font-mono uppercase tracking-[0.22em] text-violet-200">
+                        Newton School of Technology &nbsp;•&nbsp; First Year
+                    </span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.08] mb-4 drop-shadow-[0_2px_20px_rgba(139,92,246,0.35)]">
+                    Darshil P <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-300 via-purple-400 to-slate-200">Jain</span>
+                </h1>
+
+                <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.22em] text-slate-400 mb-5">
+                    B.Tech Computer Science &nbsp;|&nbsp; Systems &amp; Web Development
+                </p>
+
+                <p class="font-serif text-lg sm:text-2xl text-violet-200/90 tracking-wide mb-5 italic">
+                    "Building strong foundations in code, one deliberate project at a time."
+                </p>
+
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mb-9 font-light">
+                    First-year CS undergraduate focused on <span class="text-white font-medium">Python, C, C++, HTML, CSS</span>, and clean <span class="text-white font-medium">Git/GitHub</span> workflows—turning core computer science fundamentals into practical, shipped web projects.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#projects" class="px-7 py-3.5 rounded-lg bg-gradient-to-r from-violet-700 via-purple-600 to-indigo-600 border border-violet-400/50 text-white font-mono text-xs uppercase tracking-[0.2em] font-semibold hover:from-violet-600 hover:to-purple-500 transition-all shadow-[0_8px_24px_rgba(139,92,246,0.35)] hover:shadow-[0_10px_30px_rgba(168,85,247,0.5)]">
+                        View Projects
+                    </a>
+                    <a href="#contact" class="px-7 py-3.5 rounded-lg border border-slate-500/50 bg-slate-900/50 backdrop-blur-sm text-slate-200 font-mono text-xs uppercase tracking-[0.2em] font-semibold hover:border-violet-400 hover:text-violet-200 transition-all">
+                        Get in Touch
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-20 flex items-center gap-3 text-slate-400 font-mono text-[11px] uppercase tracking-[0.24em]">
+                <div class="w-12 h-[1px] bg-gradient-to-r from-violet-400 to-transparent"></div>
+                <span>Move cursor to tilt the seal • Click to emit reiatsu</span>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT / BIO SECTION -->
+        <section id="about" class="py-24 reveal">
+            <div class="flex items-center gap-4 mb-10">
+                <span class="font-mono text-violet-400 text-sm tracking-[0.2em]">01</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white tracking-wide">About &amp; Philosophy</h2>
+                <div class="flex-1 silver-divider"></div>
+            </div>
+
+            <div class="grid md:grid-cols-12 gap-6">
+                <div class="md:col-span-7 glass-card kyoka-shimmer rounded-2xl p-7 sm:p-9">
+                    <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-violet-400 block mb-4">Profile // First-Year Undergraduate</span>
+                    <p class="text-slate-200 leading-relaxed mb-5 text-base">
+                        I am a first-year B.Tech Computer Science student at <span class="text-white font-medium">Newton School of Technology</span>, Bengaluru. Whether writing structured logic in <span class="text-white font-medium">Python, C, and C++</span> or crafting responsive interfaces with <span class="text-violet-300 font-medium">HTML &amp; CSS</span>, I focus on clarity and real-world delivery.
+                    </p>
+                    <p class="text-slate-400 leading-relaxed text-sm sm:text-base font-light">
+                        My current focus is mastering programming fundamentals, collaborative version control with Git &amp; GitHub, and shipping live projects like <span class="text-slate-200">Trace Lock</span>.
+                    </p>
+                </div>
+
+                <div class="md:col-span-5 grid grid-cols-2 gap-4">
+                    <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+                        <span class="text-violet-300 font-serif text-3xl font-bold">01</span>
+                        <span class="font-mono text-[11px] uppercase tracking-widest text-slate-400 mt-3">Year Standing</span>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+                        <span class="text-white font-serif text-3xl font-bold">03</span>
+                        <span class="font-mono text-[11px] uppercase tracking-widest text-slate-400 mt-3">Projects Shipped</span>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+                        <span class="text-purple-300 font-serif text-3xl font-bold">Py / C++</span>
+                        <span class="font-mono text-[11px] uppercase tracking-widest text-slate-400 mt-3">Primary Stack</span>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+                        <span class="text-slate-100 font-serif text-3xl font-bold">NST</span>
+                        <span class="font-mono text-[11px] uppercase tracking-widest text-slate-400 mt-3">B.Tech CS</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SKILLS & COURSEWORK -->
+        <section id="skills" class="py-24 reveal">
+            <div class="flex items-center gap-4 mb-10">
+                <span class="font-mono text-violet-400 text-sm tracking-[0.2em]">02</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white tracking-wide">Skills &amp; Coursework</h2>
+                <div class="flex-1 silver-divider"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-7">
+                <!-- Technical Arsenal -->
+                <div class="glass-card rounded-2xl p-7 sm:p-8">
+                    <h3 class="font-serif text-2xl text-white mb-6 pb-3 border-b border-violet-500/20">Technical Arsenal</h3>
+                    <div class="space-y-5">
+                        <div>
+                            <div class="flex justify-between font-mono text-xs mb-1.5">
+                                <span class="text-slate-200">Python Programming</span>
+                                <span class="text-violet-300 font-semibold">85%</span>
+                            </div>
+                            <div class="w-full h-2 bg-violet-950/70 rounded-full overflow-hidden border border-violet-500/25">
+                                <div class="h-full bg-gradient-to-r from-indigo-700 via-violet-500 to-purple-300 w-[85%]"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between font-mono text-xs mb-1.5">
+                                <span class="text-slate-200">C &amp; C++ Fundamentals</span>
+                                <span class="text-violet-300 font-semibold">80%</span>
+                            </div>
+                            <div class="w-full h-2 bg-violet-950/70 rounded-full overflow-hidden border border-violet-500/25">
+                                <div class="h-full bg-gradient-to-r from-indigo-700 via-violet-500 to-purple-300 w-[80%]"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between font-mono text-xs mb-1.5">
+                                <span class="text-slate-200">HTML5 &amp; CSS3</span>
+                                <span class="text-violet-300 font-semibold">88%</span>
+                            </div>
+                            <div class="w-full h-2 bg-violet-950/70 rounded-full overflow-hidden border border-violet-500/25">
+                                <div class="h-full bg-gradient-to-r from-indigo-700 via-violet-500 to-purple-300 w-[88%]"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between font-mono text-xs mb-1.5">
+                                <span class="text-slate-200">Git &amp; GitHub Workflows</span>
+                                <span class="text-violet-300 font-semibold">82%</span>
+                            </div>
+                            <div class="w-full h-2 bg-violet-950/70 rounded-full overflow-hidden border border-violet-500/25">
+                                <div class="h-full bg-gradient-to-r from-indigo-700 via-violet-500 to-purple-300 w-[82%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Core Coursework -->
+                <div class="glass-card rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-serif text-2xl text-white mb-6 pb-3 border-b border-violet-500/20">Tools &amp; Core Focus</h3>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="px-3.5 py-2 rounded-lg border border-violet-500/30 bg-violet-950/45 font-mono text-xs text-slate-200">Python</span>
+                            <span class="px-3.5 py-2 rounded-lg border border-violet-500/30 bg-violet-950/45 font-mono text-xs text-slate-200">C Programming</span>
+                            <span class="px-3.5 py-2 rounded-lg border border-violet-500/30 bg-violet-950/45 font-mono text-xs text-slate-200">C++</span>
+                            <span class="px-3.5 py-2 rounded-lg border border-violet-500/30 bg-violet-950/45 font-mono text-xs text-slate-200">HTML5 &amp; CSS3</span>
+                            <span class="px-3.5 py-2 rounded-lg border border-violet-500/30 bg-violet-950/45 font-mono text-xs text-slate-200">Git &amp; GitHub</span>
+                            <span class="px-3.5 py-2 rounded-lg border border-violet-500/30 bg-violet-950/45 font-mono text-xs text-slate-200">Vercel Deployment</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 p-4 rounded-xl bg-slate-900/60 border border-violet-500/25">
+                        <div class="font-mono text-[11px] uppercase tracking-widest text-violet-300 mb-1">Currently Exploring</div>
+                        <p class="text-slate-400 text-sm">Problem-solving in C++, open-source Git workflows, and deploying interactive web applications.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PROJECTS WITH INTERACTIVE DETAIL MODALS -->
+        <section id="projects" class="py-24 reveal">
+            <div class="flex items-center gap-4 mb-10">
+                <span class="font-mono text-violet-400 text-sm tracking-[0.2em]">03</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white tracking-wide">Featured Projects</h2>
+                <div class="flex-1 silver-divider"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Project 1 -->
+                <article onclick="window.open('https://github.com/darshilved99-svg/tj-git-extras', '_blank', 'noopener,noreferrer')" class="glass-card kyoka-shimmer rounded-2xl p-7 flex flex-col justify-between cursor-pointer">
+                    <div>
+                        <span class="inline-block font-mono text-[11px] uppercase tracking-wider text-violet-200 bg-violet-950/70 border border-violet-500/40 px-2.5 py-1 rounded-md mb-4">
+                            Git Tooling &amp; Workflow
+                        </span>
+                        <h3 class="font-serif text-2xl text-white mb-2">tj-git-extras</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                            Worked with Git workflow tooling and extra Git utilities on GitHub, strengthening hands-on experience with branching, CLI utilities, and repository management.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-violet-500/20">
+                        <span class="font-mono text-xs text-slate-500">Git · GitHub · Shell Utilities</span>
+                        <div class="flex items-center gap-4">
+                            <a href="https://github.com/darshilved99-svg/tj-git-extras" target="_blank" rel="noreferrer" onclick="event.stopPropagation()" class="font-mono text-xs uppercase tracking-widest text-violet-300 hover:text-white transition-colors">
+                                Repo ↗
+                            </a>
+                            <button onclick="event.stopPropagation(); openProjectModal('tj-git-extras', 'Git Workflow &amp; Utilities Repository', 'Hands-on work with Git extras tooling on GitHub—strengthening branching workflows, commit hygiene, and repository management practices.')" class="font-mono text-xs uppercase tracking-widest text-slate-300 hover:text-violet-300 transition-colors">
+                                Inspect →
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article onclick="window.open('https://github.com/darshilved99-svg/digital-detective-8428', '_blank', 'noopener,noreferrer')" class="glass-card kyoka-shimmer rounded-2xl p-7 flex flex-col justify-between cursor-pointer">
+                    <div>
+                        <span class="inline-block font-mono text-[11px] uppercase tracking-wider text-violet-200 bg-violet-950/70 border border-violet-500/40 px-2.5 py-1 rounded-md mb-4">
+                            GitHub Project
+                        </span>
+                        <h3 class="font-serif text-2xl text-white mb-2">Digital Detective 8428</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                            A structured project repository applying core programming logic, problem-solving techniques, and clean Git version control.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-violet-500/20">
+                        <span class="font-mono text-xs text-slate-500">Logic · Git · GitHub</span>
+                        <div class="flex items-center gap-4">
+                            <a href="https://github.com/darshilved99-svg/digital-detective-8428" target="_blank" rel="noreferrer" onclick="event.stopPropagation()" class="font-mono text-xs uppercase tracking-widest text-violet-300 hover:text-white transition-colors">
+                                Repo ↗
+                            </a>
+                            <button onclick="event.stopPropagation(); openProjectModal('Digital Detective 8428', 'Problem-Solving &amp; Logic Repository', 'Developed and maintained on GitHub using structured version control workflows. Demonstrates core programming logic and iterative debugging.')" class="font-mono text-xs uppercase tracking-widest text-slate-300 hover:text-violet-300 transition-colors">
+                                Inspect →
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article onclick="window.open('https://trace-lock.vercel.app/', '_blank', 'noopener,noreferrer')" class="glass-card kyoka-shimmer rounded-2xl p-7 flex flex-col justify-between md:col-span-2 cursor-pointer">
+                    <div>
+                        <span class="inline-block font-mono text-[11px] uppercase tracking-wider text-violet-200 bg-violet-950/70 border border-violet-500/40 px-2.5 py-1 rounded-md mb-4">
+                            Live Web App
+                        </span>
+                        <h3 class="font-serif text-2xl text-white mb-2">Trace Lock</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                            A live web application built and deployed on Vercel with a clean, responsive user interface and functional web delivery.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-violet-500/20">
+                        <span class="font-mono text-xs text-slate-500">Web · HTML/CSS · Vercel</span>
+                        <div class="flex items-center gap-4">
+                            <a href="https://trace-lock.vercel.app/" target="_blank" rel="noreferrer" onclick="event.stopPropagation()" class="font-mono text-xs uppercase tracking-widest text-violet-300 hover:text-white transition-colors">
+                                Live ↗
+                            </a>
+                            <button onclick="event.stopPropagation(); openProjectModal('Trace Lock', 'Live Deployed Web Application', 'Built and deployed on Vercel at trace-lock.vercel.app. Focused on clean user interface design, responsiveness across devices, and smooth web delivery.')" class="font-mono text-xs uppercase tracking-widest text-slate-300 hover:text-violet-300 transition-colors">
+                                Inspect →
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 5. CONTACT & SOCIAL LINKS -->
+        <section id="contact" class="py-24 reveal">
+            <div class="flex items-center gap-4 mb-10">
+                <span class="font-mono text-violet-400 text-sm tracking-[0.2em]">04</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white tracking-wide">Contact &amp; Links</h2>
+                <div class="flex-1 silver-divider"></div>
+            </div>
+
+            <div class="grid md:grid-cols-12 gap-8">
+                <div class="md:col-span-5 glass-card rounded-2xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 font-mono text-xs text-violet-300 mb-3">
+                            <span class="w-2 h-2 rounded-full bg-violet-400 animate-pulse"></span>
+                            <span>STATUS: AVAILABLE FOR COLLABS</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Interested in hackathons, open-source projects, or collaborating on interactive web builds? Reach out through any channel below.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3 font-mono text-xs">
+                        <a href="mailto:darshilved99@gmail.com" class="flex items-center gap-3 text-slate-300 hover:text-violet-300 transition-colors">
+                            <span class="w-9 h-9 rounded-lg border border-violet-500/35 bg-violet-950/50 flex items-center justify-center">@</span>
+                            <span>darshilved99@gmail.com</span>
+                        </a>
+                        <a href="tel:+918122039027" class="flex items-center gap-3 text-slate-300 hover:text-violet-300 transition-colors">
+                            <span class="w-9 h-9 rounded-lg border border-violet-500/35 bg-violet-950/50 flex items-center justify-center">☎</span>
+                            <span>+91 8122039027</span>
+                        </a>
+                        <a href="https://github.com/darshilved99-svg" target="_blank" rel="noreferrer" class="flex items-center gap-3 text-slate-300 hover:text-violet-300 transition-colors">
+                            <span class="w-9 h-9 rounded-lg border border-violet-500/35 bg-violet-950/50 flex items-center justify-center">GH</span>
+                            <span>github.com/darshilved99-svg</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/darshil-p-jain-b5955042b/" target="_blank" rel="noreferrer" class="flex items-center gap-3 text-slate-300 hover:text-violet-300 transition-colors">
+                            <span class="w-9 h-9 rounded-lg border border-violet-500/35 bg-violet-950/50 flex items-center justify-center">in</span>
+                            <span>linkedin.com/in/darshil-p-jain</span>
+                        </a>
+                    </div>
+                </div>
+
+                <form id="contact-form" class="md:col-span-7 glass-card rounded-2xl p-7 space-y-4">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block font-mono text-[11px] uppercase tracking-widest text-slate-400 mb-1.5">Name</label>
+                            <input type="text" required placeholder="Your Name" class="w-full px-4 py-2.5 rounded-lg bg-slate-950/70 border border-slate-700/70 text-slate-100 text-sm focus:outline-none focus:border-violet-400 transition-colors">
+                        </div>
+                        <div>
+                            <label class="block font-mono text-[11px] uppercase tracking-widest text-slate-400 mb-1.5">Email</label>
+                            <input type="email" required placeholder="you@domain.com" class="w-full px-4 py-2.5 rounded-lg bg-slate-950/70 border border-slate-700/70 text-slate-100 text-sm focus:outline-none focus:border-violet-400 transition-colors">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block font-mono text-[11px] uppercase tracking-widest text-slate-400 mb-1.5">Message</label>
+                        <textarea rows="4" required placeholder="Tell me about your project or idea..." class="w-full px-4 py-2.5 rounded-lg bg-slate-950/70 border border-slate-700/70 text-slate-100 text-sm focus:outline-none focus:border-violet-400 transition-colors resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-lg bg-gradient-to-r from-violet-700 to-purple-600 border border-violet-400/40 text-white font-mono text-xs uppercase tracking-[0.22em] font-semibold hover:from-violet-600 hover:to-purple-500 transition-all shadow-[0_6px_20px_rgba(139,92,246,0.35)]">
+                        Send Message
+                    </button>
+
+                    <div id="contact-feedback" class="hidden font-mono text-xs text-center text-violet-200 bg-violet-950/80 border border-violet-500/40 rounded-lg py-2.5">
+                        Message received. I will respond shortly.
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-10 border-t border-violet-500/20 text-center font-mono text-[11px] text-slate-500 tracking-[0.2em] uppercase">
+            <p>© 2026 Darshil P Jain • Newton School of Technology</p>
+        </footer>
+    </main>
+
+    <!-- Project Detail Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+        <div class="glass-card rounded-2xl max-w-lg w-full p-7 relative border-violet-500/50">
+            <button onclick="closeProjectModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg px-2">✕</button>
+            <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-violet-400 block mb-1">Project Dossier</span>
+            <h3 id="modal-title" class="font-serif text-2xl text-white mb-1">Title</h3>
+            <p id="modal-subtitle" class="font-mono text-[11px] uppercase tracking-widest text-slate-400 mb-4">Subtitle</p>
+            <p id="modal-desc" class="text-slate-300 text-sm leading-relaxed mb-6">Description</p>
+            <button onclick="closeProjectModal()" class="px-5 py-2 rounded-lg border border-violet-500/45 bg-violet-950/60 font-mono text-xs uppercase tracking-widest text-violet-200 hover:bg-violet-900/60 transition-colors">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. KUROHITSUGI & KYOKA SUIGETSU (3D SEAL + SHARDS + ARCS)
+           ========================================================= */
+        const canvas = document.getElementById('reiatsu-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        let maxWill = true; // Controls Reiatsu intensity (High / Low)
+
+        // Normalized cursor position for smooth 3D parallax tilt
+        const mouse = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5, nx: 0, ny: 0 };
+        const smoothMouse = { nx: 0, ny: 0 };
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+            mouse.nx = (e.clientX / Math.max(1, width) - 0.5) * 2;
+            mouse.ny = (e.clientY / Math.max(1, height) - 0.5) * 2;
+        });
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // Drifting spirit embers with depth parallax
+        const embers = Array.from({ length: 85 }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 0.7 + Math.random() * 2.4,
+            vx: -0.3 + Math.random() * 0.6,
+            vy: -0.4 - Math.random() * 1.1,
+            alpha: 0.25 + Math.random() * 0.7,
+            depth: 0.4 + Math.random() * 0.85,
+            hue: Math.random() > 0.28 ? '#a855f7' : '#f1f5f9'
+        }));
+
+        // Background Kurohitsugi vertical energy pillars
+        const pillars = Array.from({ length: 7 }, (_, i) => ({
+            xRatio: 0.1 + (i / 6) * 0.8 + (Math.random() - 0.5) * 0.08,
+            w: 40 + Math.random() * 110,
+            alpha: 0.025 + Math.random() * 0.04,
+            speed: 0.008 + Math.random() * 0.012,
+            phase: Math.random() * Math.PI * 2
+        }));
+
+        // Expanding Reiatsu shockwave rings on click
+        const shockwaves = [];
+
+        // Kyoka Suigetsu floating 3D mirror shards
+        const shards = Array.from({ length: 32 }, (_, i) => {
+            const angle = (i / 32) * Math.PI * 2;
+            const orbit = 135 + Math.random() * 265;
+            return {
+                angle,
+                orbit,
+                speed: (0.0022 + Math.random() * 0.0038) * (Math.random() > 0.5 ? 1 : -1),
+                tilt: (Math.random() - 0.5) * 0.55,
+                size: 8 + Math.random() * 22,
+                rot: Math.random() * Math.PI * 2,
+                rotSpeed: (Math.random() - 0.5) * 0.028,
+                burst: 0,
+                phase: Math.random() * Math.PI * 2
+            };
+        });
+
+        // Electric Reiatsu arcs radiating from the core
+        let arcTimer = 0;
+        const arcs = [];
+
+        function spawnArc(scale) {
+            const angle = Math.random() * Math.PI * 2;
+            const len = (115 + Math.random() * 145) * scale;
+            const segs = 7;
+            const pts = [{ x: 0, y: 0 }];
+            for (let i = 1; i <= segs; i++) {
+                const t = i / segs;
+                const jitter = (1 - t * 0.35) * 32 * scale;
+                pts.push({
+                    x: Math.cos(angle) * len * t + (Math.random() - 0.5) * jitter,
+                    y: Math.sin(angle) * len * t + (Math.random() - 0.5) * jitter
+                });
+            }
+            arcs.push({ pts, life: 1, maxLife: 1 });
+        }
+
+        // Pulse burst & shockwave when the user clicks
+        let pulseBoost = 0;
+
+        // Hold-to-charge Kurohitsugi diamond explosion state
+        let isCharging = false;
+        let chargeLevel = 0; // 0 -> 1
+        let explosionFlash = 0; // Full-screen white-violet surge flash
+        let screenShake = 0;
+
+        function isNearMonolith(clientX, clientY) {
+            const centerX = width * (width > 900 ? 0.68 : 0.5) - smoothMouse.nx * 26;
+            const centerY = height * 0.5 - smoothMouse.ny * 18;
+            const scale = Math.min(1.15, Math.max(0.65, Math.min(width, height) / 760));
+            const dist = Math.hypot(clientX - centerX, clientY - centerY);
+            return dist < 175 * scale;
+        }
+
+        function triggerMonolithExplosion() {
+            const scale = Math.min(1.15, Math.max(0.65, Math.min(width, height) / 760));
+            isCharging = false;
+            chargeLevel = 0;
+            pulseBoost = 2.6;
+            explosionFlash = 1.0;
+            screenShake = 22;
+
+            // Multiple massive shockwaves surging across the whole screen
+            shockwaves.push({ r: 24, alpha: 1.0, width: 6 });
+            shockwaves.push({ r: 50, alpha: 0.9, width: 3.5 });
+            shockwaves.push({ r: 90, alpha: 0.75, width: 2 });
+
+            // Blast all mirror shards far outward
+            for (const s of shards) {
+                s.burst = 240 + Math.random() * 260;
+                s.rotSpeed = (Math.random() - 0.5) * 0.18;
+            }
+
+            // Surge of lightning arcs across the viewport
+            for (let i = 0; i < 14; i++) {
+                spawnArc(scale * (1.8 + Math.random() * 1.4));
+            }
+        }
+
+        function startHold(e) {
+            if (e.target.closest('button, a, input, textarea')) return;
+            const pt = e.touches ? e.touches[0] : e;
+            if (isNearMonolith(pt.clientX, pt.clientY)) {
+                isCharging = true;
+            }
+        }
+        function endHold() {
+            isCharging = false;
+        }
+
+        document.addEventListener('mousedown', startHold);
+        document.addEventListener('mouseup', endHold);
+        document.addEventListener('mouseleave', endHold);
+        document.addEventListener('touchstart', startHold, { passive: true });
+        document.addEventListener('touchend', endHold);
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('button, a, input, textarea')) return;
+            pulseBoost = Math.max(pulseBoost, 1);
+            shockwaves.push({ r: 20, alpha: 0.9, width: 2.5 });
+            for (const s of shards) {
+                s.burst = Math.max(s.burst, 45 + Math.random() * 35);
+            }
+            const scale = Math.min(1.15, Math.max(0.65, Math.min(width, height) / 760));
+            for (let i = 0; i < 3; i++) spawnArc(scale);
+        });
+
+        let time = 0;
+
+        // Helper: 3D rotation projection for the monolith cube
+        function rotatePoint(p, rx, ry, rz) {
+            let { x, y, z } = p;
+            // Rotate X
+            let y1 = y * Math.cos(rx) - z * Math.sin(rx);
+            let z1 = y * Math.sin(rx) + z * Math.cos(rx);
+            y = y1; z = z1;
+            // Rotate Y
+            let x2 = x * Math.cos(ry) + z * Math.sin(ry);
+            let z2 = -x * Math.sin(ry) + z * Math.cos(ry);
+            x = x2; z = z2;
+            // Rotate Z
+            let x3 = x * Math.cos(rz) - y * Math.sin(rz);
+            let y3 = x * Math.sin(rz) + y * Math.cos(rz);
+            return { x: x3, y: y3, z };
+        }
+
+        function drawKidoRing(radius, rotation, tiltX, tickCount, color, lineWidth, dashed) {
+            ctx.save();
+            ctx.scale(1, Math.cos(tiltX));
+            ctx.rotate(rotation);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = lineWidth;
+            if (dashed) ctx.setLineDash([10, 12]);
+
+            ctx.beginPath();
+            ctx.arc(0, 0, radius, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Radial seal ticks / runes
+            for (let i = 0; i < tickCount; i++) {
+                const a = (i / tickCount) * Math.PI * 2;
+                const isMajor = i % 4 === 0;
+                const inner = radius - (isMajor ? 16 : 7);
+                const outer = radius + (isMajor ? 12 : 4);
+                ctx.beginPath();
+                ctx.moveTo(Math.cos(a) * inner, Math.sin(a) * inner);
+                ctx.lineTo(Math.cos(a) * outer, Math.sin(a) * outer);
+                ctx.stroke();
+
+                // Small diamond glyph on major ticks
+                if (isMajor) {
+                    const gx = Math.cos(a) * (outer + 7);
+                    const gy = Math.sin(a) * (outer + 7);
+                    ctx.beginPath();
+                    ctx.arc(gx, gy, 1.8, 0, Math.PI * 2);
+                    ctx.fillStyle = color;
+                    ctx.fill();
+                }
+            }
+            ctx.restore();
+        }
+
+        function draw3DMonolith(scale) {
+            ctx.save();
+            const floatY = Math.sin(time * 0.024) * 11;
+            // Subtle jitter while charging up
+            const jitterX = isCharging ? (Math.random() - 0.5) * chargeLevel * 12 : 0;
+            const jitterY = isCharging ? (Math.random() - 0.5) * chargeLevel * 12 : 0;
+            ctx.translate(jitterX, floatY + jitterY);
+
+            // Breathing Hogyoku halo behind the monolith
+            const pulse = 1 + Math.sin(time * 0.045) * 0.08 + pulseBoost * 0.25 + chargeLevel * 0.55;
+            const grad = ctx.createRadialGradient(0, 0, 8, 0, 0, 225 * scale * pulse);
+            grad.addColorStop(0, maxWill ? 'rgba(192, 132, 252, 0.36)' : 'rgba(139, 92, 246, 0.16)');
+            grad.addColorStop(0.45, 'rgba(107, 33, 168, 0.16)');
+            grad.addColorStop(1, 'rgba(5, 5, 10, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(0, 0, 225 * scale * pulse, 0, Math.PI * 2);
+            ctx.fill();
+
+            // True 3D octahedron-monolith vertices
+            const s = 62 * scale;
+            const h = 138 * scale;
+            const baseVerts = [
+                { x: 0, y: -h, z: 0 },       // 0: Razor top apex
+                { x: s, y: 0, z: 0 },        // 1: Right
+                { x: 0, y: 0, z: s },        // 2: Front
+                { x: -s, y: 0, z: 0 },       // 3: Left
+                { x: 0, y: 0, z: -s },       // 4: Back
+                { x: 0, y: h * 1.12, z: 0 }  // 5: Elongated bottom spear apex
+            ];
+
+            const rx = 0.24 + smoothMouse.ny * 0.35 + Math.sin(time * 0.01) * 0.1;
+            const ry = time * (0.0085 + chargeLevel * 0.065) + smoothMouse.nx * 0.6;
+            const rz = Math.sin(time * 0.007) * 0.08;
+
+            const fov = 560;
+            const projected = baseVerts.map(v => {
+                const r = rotatePoint(v, rx, ry, rz);
+                const p = fov / (fov + r.z);
+                return { x: r.x * p, y: r.y * p, z: r.z };
+            });
+
+            const faces = [
+                [0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 1],
+                [5, 2, 1], [5, 3, 2], [5, 4, 3], [5, 1, 4]
+            ];
+
+            // Painter's algorithm depth sort
+            const sortedFaces = faces
+                .map(indices => {
+                    const avgZ = (projected[indices[0]].z + projected[indices[1]].z + projected[indices[2]].z) / 3;
+                    return { indices, avgZ };
+                })
+                .sort((a, b) => b.avgZ - a.avgZ);
+
+            for (const f of sortedFaces) {
+                const [i0, i1, i2] = f.indices;
+                const p0 = projected[i0];
+                const p1 = projected[i1];
+                const p2 = projected[i2];
+
+                const shade = Math.max(0, Math.min(1, (-f.avgZ + 80 * scale) / (160 * scale)));
+
+                ctx.beginPath();
+                ctx.moveTo(p0.x, p0.y);
+                ctx.lineTo(p1.x, p1.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.closePath();
+
+                ctx.fillStyle = `rgba(${Math.round(6 + shade * 16)}, ${Math.round(4 + shade * 8)}, ${Math.round(14 + shade * 32)}, ${maxWill ? 0.92 : 0.6})`;
+                ctx.fill();
+
+                // Sharp obsidian-violet rim edges
+                ctx.strokeStyle = maxWill
+                    ? `rgba(216, 180, 254, ${0.45 + shade * 0.55})`
+                    : `rgba(168, 85, 247, ${0.22 + shade * 0.3})`;
+                ctx.lineWidth = 1.65;
+                ctx.shadowColor = '#9333ea';
+                ctx.shadowBlur = maxWill ? 22 : 8;
+                ctx.stroke();
+
+                // Inner menacing fracture edge line
+                const cx = (p0.x + p1.x + p2.x) / 3;
+                const cy = (p0.y + p1.y + p2.y) / 3;
+                ctx.beginPath();
+                ctx.moveTo(p0.x, p0.y);
+                ctx.lineTo(cx, cy);
+                ctx.strokeStyle = `rgba(168, 85, 247, ${0.18 + shade * 0.28})`;
+                ctx.lineWidth = 0.85;
+                ctx.stroke();
+            }
+
+            // Intense slit-like Hogyoku eye core (no orbiting particles)
+            const coreR = (8.5 + Math.sin(time * 0.08) * 1.8 + pulseBoost * 6) * scale;
+            const coreGrad = ctx.createRadialGradient(0, 0, 1, 0, 0, coreR * 3.0);
+            coreGrad.addColorStop(0, '#ffffff');
+            coreGrad.addColorStop(0.28, '#e9d5ff');
+            coreGrad.addColorStop(0.58, 'rgba(147, 51, 234, 0.72)');
+            coreGrad.addColorStop(1, 'rgba(88, 28, 135, 0)');
+            ctx.fillStyle = coreGrad;
+            ctx.beginPath();
+            ctx.arc(0, 0, coreR * 3.0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Vertical piercing core slit
+            ctx.save();
+            ctx.fillStyle = '#ffffff';
+            ctx.shadowColor = '#c084fc';
+            ctx.shadowBlur = 20;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, coreR * 0.22, coreR * 1.65, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            ctx.restore();
+        }
+
+        function drawShard(s, scale, centerX, centerY) {
+            const zDepth = Math.sin(s.angle);
+            const depthNorm = (zDepth + 1) * 0.5; // 0 (back) -> 1 (front)
+            const r = (s.orbit + s.burst) * scale;
+            const sx = centerX + Math.cos(s.angle) * r + smoothMouse.nx * 24 * depthNorm;
+            const sy = centerY + Math.sin(s.angle) * r * (0.48 + s.tilt * 0.35) + Math.sin(time * 0.02 + s.phase) * 8 + smoothMouse.ny * 16 * depthNorm;
+
+            const sz = s.size * scale * (0.62 + depthNorm * 0.58);
+            const alpha = (maxWill ? 0.85 : 0.32) * (0.28 + depthNorm * 0.72);
+
+            ctx.save();
+            ctx.translate(sx, sy);
+            ctx.rotate(s.rot);
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = depthNorm > 0.5 ? 'rgba(24, 16, 48, 0.85)' : 'rgba(10, 8, 22, 0.75)';
+            ctx.strokeStyle = depthNorm > 0.65 ? 'rgba(233, 213, 255, 0.92)' : 'rgba(168, 85, 247, 0.65)';
+            ctx.lineWidth = 1.15;
+            ctx.shadowColor = '#a855f7';
+            ctx.shadowBlur = maxWill ? 14 * depthNorm : 4;
+
+            ctx.beginPath();
+            ctx.moveTo(0, -sz);
+            ctx.lineTo(sz * 0.45, -sz * 0.1);
+            ctx.lineTo(0, sz * 0.9);
+            ctx.lineTo(-sz * 0.38, sz * 0.12);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawScene() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Update hold-to-charge progression & trigger explosion
+            if (isCharging) {
+                chargeLevel = Math.min(1, chargeLevel + 0.012);
+                const cScale = Math.min(1.15, Math.max(0.65, Math.min(width, height) / 760));
+                if (Math.random() < chargeLevel * 0.45) spawnArc(cScale * (0.7 + chargeLevel * 0.7));
+                if (chargeLevel >= 1) triggerMonolithExplosion();
+            } else {
+                chargeLevel *= 0.9;
+            }
+
+            // Camera shake during detonation
+            const hasShake = screenShake > 0.3;
+            if (hasShake) {
+                ctx.save();
+                ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
+                screenShake *= 0.88;
+            }
+
+            // Smooth parallax easing
+            smoothMouse.nx += (mouse.nx - smoothMouse.nx) * 0.05;
+            smoothMouse.ny += (mouse.ny - smoothMouse.ny) * 0.05;
+            pulseBoost *= 0.92;
+
+            // 0. Atmospheric Kurohitsugi vertical energy pillars
+            if (maxWill) {
+                for (const p of pillars) {
+                    const px = width * p.xRatio - smoothMouse.nx * 14;
+                    const pulseAlpha = p.alpha * (0.65 + Math.sin(time * p.speed + p.phase) * 0.35);
+                    const pg = ctx.createLinearGradient(px - p.w * 0.5, 0, px + p.w * 0.5, 0);
+                    pg.addColorStop(0, 'rgba(139, 92, 246, 0)');
+                    pg.addColorStop(0.5, `rgba(168, 85, 247, ${pulseAlpha})`);
+                    pg.addColorStop(1, 'rgba(139, 92, 246, 0)');
+                    ctx.fillStyle = pg;
+                    ctx.fillRect(px - p.w * 0.5, 0, p.w, height);
+                }
+            }
+
+            // Drifting spirit embers
+            for (const e of embers) {
+                e.x += e.vx + smoothMouse.nx * 0.35 * e.depth;
+                e.y += e.vy + smoothMouse.ny * 0.2 * e.depth;
+                if (e.y < -12) { e.y = height + 12; e.x = Math.random() * width; }
+                if (e.x < -12) e.x = width + 12;
+                if (e.x > width + 12) e.x = -12;
+
+                ctx.save();
+                ctx.globalAlpha = e.alpha * (maxWill ? 0.82 : 0.3);
+                ctx.fillStyle = e.hue;
+                ctx.shadowColor = '#a855f7';
+                ctx.shadowBlur = 10;
+                ctx.beginPath();
+                ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            const centerX = width * (width > 900 ? 0.68 : 0.5) - smoothMouse.nx * 26;
+            const centerY = height * 0.5 - smoothMouse.ny * 18;
+            const scale = Math.min(1.15, Math.max(0.65, Math.min(width, height) / 760));
+
+            // Update shards
+            for (const s of shards) {
+                s.angle += s.speed * (maxWill ? 1 : 0.5);
+                s.rot += s.rotSpeed;
+                s.burst *= 0.92;
+            }
+
+            // 1. Back-layer orbiting shards (behind the monolith)
+            for (const s of shards) {
+                if (Math.sin(s.angle) < 0) drawShard(s, scale, centerX, centerY);
+            }
+
+            ctx.save();
+            ctx.translate(centerX, centerY);
+
+            // 2. Interlocking tilted 3D Kido seal rings
+            ctx.globalAlpha = maxWill ? 0.9 : 0.36;
+            drawKidoRing(165 * scale, time * 0.0046, 0.52 + smoothMouse.ny * 0.14, 16, 'rgba(192, 132, 252, 0.65)', 1.35, false);
+            drawKidoRing(225 * scale, -time * 0.0032, 0.92 + smoothMouse.nx * 0.14, 24, 'rgba(226, 232, 240, 0.36)', 1, true);
+            drawKidoRing(285 * scale, time * 0.002, 0.28, 36, 'rgba(139, 92, 246, 0.42)', 1.2, false);
+
+            // Orbital spiritual energy ribbons sweeping around the monolith
+            for (let r = 0; r < 2; r++) {
+                ctx.save();
+                ctx.rotate(time * (r === 0 ? 0.0055 : -0.004) + r * Math.PI * 0.5);
+                ctx.scale(1, 0.36);
+                ctx.strokeStyle = r === 0 ? 'rgba(216, 180, 254, 0.5)' : 'rgba(168, 85, 247, 0.4)';
+                ctx.lineWidth = 2.2;
+                ctx.shadowColor = '#a855f7';
+                ctx.shadowBlur = maxWill ? 18 : 6;
+                ctx.beginPath();
+                ctx.arc(0, 0, (195 + r * 38) * scale, time * 0.015, time * 0.015 + Math.PI * 0.85);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // 3. Expanding click shockwaves
+            for (let i = shockwaves.length - 1; i >= 0; i--) {
+                const sw = shockwaves[i];
+                sw.r += 7.5 * scale;
+                sw.alpha *= 0.93;
+                if (sw.alpha < 0.02) {
+                    shockwaves.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = sw.alpha * (maxWill ? 1 : 0.45);
+                ctx.strokeStyle = '#d8b4fe';
+                ctx.lineWidth = sw.width;
+                ctx.shadowColor = '#a855f7';
+                ctx.shadowBlur = 18;
+                ctx.beginPath();
+                ctx.arc(0, 0, sw.r, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // 4. Periodic Reiatsu lightning arcs
+            arcTimer++;
+            if (maxWill && arcTimer > 42 && Math.random() > 0.65) {
+                arcTimer = 0;
+                spawnArc(scale);
+            }
+            for (let i = arcs.length - 1; i >= 0; i--) {
+                const a = arcs[i];
+                a.life -= 0.06;
+                if (a.life <= 0) {
+                    arcs.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = a.life * (maxWill ? 0.85 : 0.3);
+                ctx.strokeStyle = '#f3e8ff';
+                ctx.lineWidth = 1.6;
+                ctx.shadowColor = '#c084fc';
+                ctx.shadowBlur = 20;
+                ctx.beginPath();
+                ctx.moveTo(a.pts[0].x, a.pts[0].y);
+                for (let j = 1; j < a.pts.length; j++) {
+                    ctx.lineTo(a.pts[j].x, a.pts[j].y);
+                }
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // 5. Central 3D rotating Kurohitsugi Monolith
+            ctx.globalAlpha = maxWill ? 1 : 0.55;
+            draw3DMonolith(scale);
+
+            ctx.restore();
+
+            // 6. Front-layer orbiting shards (in front of the monolith)
+            for (const s of shards) {
+                if (Math.sin(s.angle) >= 0) drawShard(s, scale, centerX, centerY);
+            }
+
+            if (hasShake) {
+                ctx.restore();
+            }
+
+            // Full-screen energy surge flash on explosion
+            if (explosionFlash > 0.01) {
+                ctx.save();
+                const flashGrad = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, Math.max(width, height));
+                flashGrad.addColorStop(0, `rgba(255, 255, 255, ${explosionFlash * 0.9})`);
+                flashGrad.addColorStop(0.35, `rgba(192, 132, 252, ${explosionFlash * 0.65})`);
+                flashGrad.addColorStop(1, `rgba(88, 28, 135, ${explosionFlash * 0.25})`);
+                ctx.fillStyle = flashGrad;
+                ctx.fillRect(0, 0, width, height);
+                ctx.restore();
+                explosionFlash *= 0.9;
+            }
+        }
+
+        function animate() {
+            time++;
+            drawScene();
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        /* =========================================================
+           2. INTERACTIVE UI CONTROLS
+           ========================================================= */
+        // Light / Dark theme toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeLabel = document.getElementById('theme-label');
+
+        themeToggle.addEventListener('click', () => {
+            const isLight = document.body.classList.toggle('light-mode');
+            themeIcon.textContent = isLight ? '☾' : '☀';
+            themeLabel.textContent = isLight ? 'Dark' : 'Light';
+            canvas.style.opacity = isLight ? (maxWill ? '0.42' : '0.18') : (maxWill ? '0.72' : '0.3');
+        });
+
+        // Reiatsu intensity toggle
+        const reiatsuToggle = document.getElementById('reiatsu-toggle');
+        const reiatsuLabel = document.getElementById('reiatsu-label');
+        const reiatsuDot = document.getElementById('reiatsu-dot');
+
+        reiatsuToggle.addEventListener('click', () => {
+            maxWill = !maxWill;
+            const isLight = document.body.classList.contains('light-mode');
+            canvas.style.opacity = isLight ? (maxWill ? '0.42' : '0.18') : (maxWill ? '0.72' : '0.3');
+            reiatsuLabel.textContent = maxWill ? 'Reiatsu: High' : 'Reiatsu: Low';
+            reiatsuDot.className = maxWill
+                ? 'w-2 h-2 rounded-full bg-violet-400 shadow-[0_0_10px_#a855f7]'
+                : 'w-2 h-2 rounded-full bg-slate-500';
+        });
+
+        // Click Reiatsu ripple
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('button, a, input, textarea')) return;
+            const ripple = document.createElement('div');
+            ripple.className = 'reiatsu-ripple';
+            ripple.style.left = `${e.clientX}px`;
+            ripple.style.top = `${e.clientY}px`;
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 750);
+        });
+
+        // Scroll reveal observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // Project Detail Modal
+        const modal = document.getElementById('project-modal');
+        function openProjectModal(title, subtitle, desc) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-subtitle').textContent = subtitle;
+            document.getElementById('modal-desc').textContent = desc;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeProjectModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeProjectModal();
+        });
+
+        // Contact form submission feedback
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('contact-feedback').classList.remove('hidden');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
